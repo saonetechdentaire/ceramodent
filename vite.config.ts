@@ -33,6 +33,7 @@ export default defineConfig({
         complete: here("prothese-complete.html"),
         gouttieres: here("gouttieres-dentaires.html"),
         rebasage: here("rebasage-prothese-dentaire.html"),
+        reparation: here("reparation-prothese-dentaire.html"),
         laboratoire: here("le-laboratoire.html"),
         guideScan: here("guide-scan-intra-oral.html"),
         guideAmovible: here("guide-reparation-prothese-amovible.html"),
