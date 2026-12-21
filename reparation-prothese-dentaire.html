@@ -41,8 +41,8 @@
       }
     </script>
 
-    <script type="module" crossorigin src="/assets/main-Dr9oIul4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-BvuJEa5j.css">
+    <script type="module" crossorigin src="/assets/main-B5DXreMC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-C8TY9-ZO.css">
   </head>
   <body>
     <a href="#contenu" class="skip">Aller au contenu</a>
@@ -64,40 +64,145 @@
       </div>
     </header>
 
-    <main id="contenu" class="wrap legal">
-      <h1>Dentier cassé à Belleville&nbsp;? Un prothésiste vous répond</h1>
-      <p>Appareil tombé, dent détachée, crochet cassé. Depuis 2008, Céramodent fabrique et répare des dentiers et des appareils dentaires à Belleville-en-Beaujolais. Passez-nous un coup de fil, vous avez tout de suite quelqu'un du métier.</p>
-      <p><a class="btn" href="tel:+33474079447">Appeler le 04&nbsp;74&nbsp;07&nbsp;94&nbsp;47</a></p>
+    <main id="contenu">
+      <section class="hero hero--page hero--art">
+        <div class="hero__art" aria-hidden="true">
+          <img class="ht ht--orange" fetchpriority="high" src="/graphics/arcade-trame.svg" alt="" width="450" height="220" />
+        </div>
+        <div class="wrap hero__inner">
+          <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Céramodent</a> <span aria-hidden="true">/</span> <span aria-current="page">Réparation de dentier</span></nav>
+          <h1>Dentier cassé à Belleville&nbsp;? Un prothésiste vous répond</h1>
+          <p class="hero__lead">Appareil tombé, dent détachée, crochet cassé. Depuis 2008, Céramodent fabrique et répare des dentiers et des appareils dentaires à Belleville-en-Beaujolais. Passez-nous un coup de fil, vous avez tout de suite quelqu'un du métier.</p>
+          <p class="hero__actions">
+            <a href="tel:+33474079447" class="btn">Appeler le 04&nbsp;74&nbsp;07&nbsp;94&nbsp;47</a>
+            <a href="https://wa.me/33474079447?text=Bonjour%20C%C3%A9ramodent%2C%20" class="link-arrow" target="_blank" rel="noreferrer">Écrire sur WhatsApp</a>
+          </p>
+        </div>
+        <dl class="wrap facts" aria-label="Céramodent en bref">
+          <div><dt>À Belleville</dt><dd>Depuis 2008</dd></div>
+          <div><dt>Le dirigeant</dt><dd>M. Ossari, 30 ans de métier</dd></div>
+          <div><dt>Au téléphone</dt><dd>Un prothésiste, directement</dd></div>
+          <div><dt>Fabrication</dt><dd>En France</dd></div>
+        </dl>
+      </section>
 
-      <h2>La réparation de dentier, c'est notre quotidien</h2>
-      <p>Les appareils dentaires se fabriquent ici, et c'est ici aussi qu'ils reviennent quand ils cassent. Une base fendue, une dent à remettre, un appareil qui bouge, nous en voyons toutes les semaines.</p>
+      <section id="que-faire" class="section aide" aria-labelledby="t-que-faire">
+        <div class="wrap section__grid">
+          <div class="section__head">
+            <h2 id="t-que-faire">Que s'est-il passé&nbsp;?</h2>
+            <p>Touchez la situation qui correspond. Vous verrez les bons gestes en attendant notre appel.</p>
+          </div>
+          <div>
+            <div class="aide__choix">
+              <button type="button" data-cas="fendu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l-2 5l3 3l-3 4l2 6" /><path d="M5 7a9 9 0 0 0 0 10" /><path d="M19 7a9 9 0 0 1 0 10" /></svg><span>La base est fendue</span></button>
+              <button type="button" data-cas="dent" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5z" /></svg><span>Une dent s'est détachée</span></button>
+              <button type="button" data-cas="crochet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v9a5 5 0 0 0 10 0v-2" /><path d="M15 9l2 2l2 -2" /></svg><span>Un crochet a cassé</span></button>
+              <button type="button" data-cas="tombe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12" /><path d="M8 12l4 4l4 -4" /><path d="M5 20h14" /></svg><span>Il est tombé par terre</span></button>
+              <button type="button" data-cas="bouge" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M3 12h18" /></svg><span>Il ne tient plus en bouche</span></button>
+              <button type="button" data-cas="autre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v.01" /><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /></svg><span>Autre chose</span></button>
+            </div>
+            <div class="aide__reponse" hidden>
+              <div class="aide__gestes" aria-live="polite"></div>
+              <a class="btn" href="tel:+33474079447">Appeler le 04&nbsp;74&nbsp;07&nbsp;94&nbsp;47</a>
+              <p class="aide__horaires">Du lundi au vendredi, de 8&nbsp;h à 18&nbsp;h.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <h2>Particuliers, voici comment ça se passe</h2>
-      <ol>
-        <li><strong>Vous téléphonez.</strong> Un prothésiste décroche et vous écoute.</li>
-        <li><strong>Vous décrivez l'appareil.</strong> Ce qui a cassé, depuis quand, s'il manque un morceau.</li>
-        <li><strong>On vous dit comment on s'en occupe.</strong> S'il faut l'avis de votre dentiste, on vous le dit et on s'arrange avec lui.</li>
-      </ol>
+      <section class="section section--orange" aria-labelledby="t-colle">
+        <div class="wrap">
+          <h2 id="t-colle" class="statement">Pas de colle, et chaque morceau compte.</h2>
+          <div class="columns">
+            <div>
+              <h3>Appelez d'abord</h3>
+              <p>Un coup de fil évite de vous déplacer pour rien. On vous dit tout de suite comment on s'organise.</p>
+            </div>
+            <div>
+              <h3>Apportez tout</h3>
+              <p>Les dents détachées, les petits éclats, le bout de crochet. Une boîte suffit pour les transporter.</p>
+            </div>
+            <div>
+              <h3>Laissez la colle</h3>
+              <p>Elle gêne le travail sur la cassure. Si c'est déjà fait, ce n'est pas grave, dites-le-nous simplement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <h2>Avant de venir</h2>
-      <ul>
-        <li>Appelez d'abord, pour ne pas vous déplacer pour rien.</li>
-        <li>Apportez tous les morceaux, même les dents détachées.</li>
-        <li>Pas de colle, elle complique la remise en état.</li>
-      </ul>
+      <section class="section" aria-labelledby="t-quotidien">
+        <div class="wrap section__grid">
+          <div class="section__head">
+            <h2 id="t-quotidien">La réparation de dentier, c'est notre quotidien</h2>
+            <p>Les appareils dentaires se fabriquent ici, et c'est ici aussi qu'ils reviennent quand ils cassent.</p>
+          </div>
+          <div class="rows">
+            <article class="row">
+              <h3>Une base fendue</h3>
+              <p>La résine rose a cédé, souvent au milieu ou près d'une dent. Nous en voyons toutes les semaines.</p>
+            </article>
+            <article class="row">
+              <h3>Une dent décollée</h3>
+              <p>Elle s'est décollée en mangeant ou s'est cassée. Si vous l'avez gardée, prenez-la avec vous.</p>
+            </article>
+            <article class="row">
+              <h3>Un crochet ou une armature</h3>
+              <p>Sur un stellite, le métal se travaille autrement que la résine. Décrivez-nous ce que vous voyez.</p>
+            </article>
+            <article class="row">
+              <h3>Il glisse ou il tombe</h3>
+              <p>Il tenait bien et glisse maintenant en parlant ou en mangeant. Racontez-nous depuis quand.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <h2>Nous trouver</h2>
-      <p>
-        Céramodent<br />
-        3 rue de la Salamandre, 69220 Belleville-en-Beaujolais<br />
-        Du lundi au vendredi, de 8&nbsp;h à 18&nbsp;h<br />
-        <a href="tel:+33474079447">04&nbsp;74&nbsp;07&nbsp;94&nbsp;47</a>
-      </p>
-      <p><span class="todo">À compléter, accès (étage, porte, stationnement, repère pour se garer)</span></p>
-      <p>Céramodent est entre Villefranche-sur-Saône et Mâcon, à quelques minutes de la sortie d'autoroute de Belleville.</p>
+      <section class="section" aria-labelledby="t-comment">
+        <div class="wrap section__grid">
+          <div class="section__head">
+            <h2 id="t-comment">Particuliers, voici les étapes</h2>
+          </div>
+          <ol class="rows etapes">
+            <li class="row">
+              <h3>Vous téléphonez</h3>
+              <p>Un prothésiste décroche et vous écoute.</p>
+            </li>
+            <li class="row">
+              <h3>Vous décrivez l'appareil</h3>
+              <p>Ce qui a cassé, depuis quand, s'il manque un morceau.</p>
+            </li>
+            <li class="row">
+              <h3>On vous dit comment on s'en occupe</h3>
+              <p>S'il faut l'avis de votre dentiste, on vous le dit et on s'arrange avec lui.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-      <h2>Vous êtes chirurgien-dentiste&nbsp;?</h2>
-      <p>Voyez le guide <a href="/guide-reparation-prothese-amovible.html">réparer, rebaser ou refaire</a> et la page <a href="/prothese-amovible.html">prothèse amovible</a>.</p>
+      <section class="section section--blue" aria-labelledby="t-trouver">
+        <div class="wrap">
+          <h2 id="t-trouver">Nous trouver</h2>
+          <address class="contact">
+            <a class="contact__phone" href="tel:+33474079447">04 74 07 94 47</a>
+            <a class="contact__wa link-arrow" href="https://wa.me/33474079447?text=Bonjour%20C%C3%A9ramodent%2C%20" target="_blank" rel="noreferrer">Écrire sur WhatsApp</a>
+            <span class="contact__place">
+              Céramodent<br />3 rue de la Salamandre<br />69220 Belleville-en-Beaujolais<br />Du lundi au vendredi, de 8&nbsp;h à 18&nbsp;h<br />
+              <a class="link-arrow" href="https://maps.google.com/?cid=16806625183051445988" target="_blank" rel="noreferrer">Itinéraire</a>
+            </span>
+          </address>
+          <p class="aide__acces"><span class="todo">À compléter, accès (étage, porte, stationnement, repère pour se garer)</span></p>
+          <p class="aide__acces">Céramodent est entre Villefranche-sur-Saône et Mâcon, à quelques minutes de la sortie d'autoroute de Belleville.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="t-dentiste">
+        <div class="wrap section__grid">
+          <div class="section__head">
+            <h2 id="t-dentiste">Vous êtes chirurgien-dentiste&nbsp;?</h2>
+          </div>
+          <p>Voyez le guide <a href="/guide-reparation-prothese-amovible.html">réparer, rebaser ou refaire</a> et la page <a href="/prothese-amovible.html">prothèse amovible</a>.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="foot">
