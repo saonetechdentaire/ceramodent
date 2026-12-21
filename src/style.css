@@ -617,19 +617,118 @@ img {
 
 .foot {
   background: var(--ink);
-  color: rgb(254 255 233 / 75%);
-  font-size: 1rem;
+  color: rgb(254 255 233 / 78%);
+  font-size: 1.05rem;
 }
-.foot__inner {
+.foot a:hover {
+  color: var(--orange);
+}
+.foot-titre {
+  margin: 0 0 0.9rem;
+  color: var(--orange);
+  font: 600 1rem var(--title);
+}
+.foot__haut {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem) 3rem;
+}
+.foot__trouver p {
+  margin: 0 0 1rem;
+}
+.foot__tel {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--cream);
+  font: 700 clamp(2rem, 4.5vw, 3.2rem) / 1 var(--title);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.foot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem !important;
+}
+.foot__actions .link-arrow {
+  color: var(--cream);
+}
+.foot__carte {
+  min-height: 320px;
+  border-top: 2px solid var(--cream);
+}
+.foot__carte:not(.carte--ouverte) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: rgb(254 255 233 / 6%);
+}
+.foot__carte p {
+  max-width: 34ch;
+  margin: 0;
+}
+.foot__carte__btn {
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  background: var(--orange);
+  color: var(--ink);
+  font: 700 1.05rem var(--title);
+  cursor: pointer;
+}
+.foot__carte__btn:hover {
+  background: var(--cream);
+}
+.foot__carte iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+.foot__liens {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  padding-block: 2.5rem 3rem;
+  border-top: 1px solid rgb(254 255 233 / 20%);
+}
+.foot-liens {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.foot__liens .foot-liens:first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 2.5rem;
+}
+.foot__liens .foot-liens:first-child .foot-titre {
+  grid-column: 1 / -1;
+}
+.foot-liens a {
+  text-decoration: none;
+}
+.foot__bas {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding: 1.75rem 0;
+  padding-block: 0 1.75rem;
+  font-size: 0.95rem;
 }
-.foot__inner p {
+.foot__bas p {
   margin: 0;
+}
+.foot__bas nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
 }
 .foot__mark {
   flex-basis: 100%;
@@ -638,12 +737,11 @@ img {
   font: 700 clamp(3.5rem, 15vw, 12rem) / 0.9 var(--title);
   letter-spacing: -0.05em;
 }
-.foot nav {
-  display: flex;
-  gap: 1.5rem;
-}
-.foot a:hover {
-  color: var(--orange);
+@media (max-width: 860px) {
+  .foot__haut,
+  .foot__liens {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Titre « secteur » plus long (mots-clés locaux) : un cran plus petit */
@@ -813,9 +911,6 @@ img {
 .more p {
   margin: 0;
   color: rgb(254 255 233 / 75%);
-}
-.foot nav {
-  flex-wrap: wrap;
 }
 
 /* ---------- Bandeau de consentement (mesure d'audience et des annonces, voir consent.ts) ---------- */

@@ -14,8 +14,9 @@
  * Même fonctionnement que tech-dentaire.fr, avec un conteneur GTM, une propriété GA4 et un compte Google Ads propres à Céramodent.
  */
 
-type Choice = { analytics: boolean; ads: boolean };
-type Stored = Choice & { at: number; v: number };
+type Choice = { analytics: boolean; ads: boolean; maps: boolean };
+// partial : seule la carte a été acceptée (bouton « Afficher la carte »), le bandeau reste à remplir
+type Stored = Choice & { at: number; v: number; partial?: boolean };
 type Params = Record<string, string | number | boolean | undefined>;
 
 declare global {
@@ -36,16 +37,26 @@ function readChoice(): Choice | null {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as Stored;
-    if (s.v !== VERSION || Date.now() - s.at > MAX_AGE_MS) return null;
-    return { analytics: s.analytics === true, ads: s.ads === true };
+    if (s.v !== VERSION || Date.now() - s.at > MAX_AGE_MS || s.partial) return null;
+    return { analytics: s.analytics === true, ads: s.ads === true, maps: s.maps === true };
   } catch {
     return null;
   }
 }
 
-function saveChoice(choice: Choice) {
+/** La carte Google Maps a-t-elle été acceptée, par le bandeau ou par le bouton « Afficher la carte » ? */
+function mapsAllowed() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...choice, at: Date.now(), v: VERSION } satisfies Stored));
+    const s = JSON.parse(localStorage.getItem(KEY) ?? "null") as Stored | null;
+    return !!s && s.v === VERSION && Date.now() - s.at <= MAX_AGE_MS && s.maps === true;
+  } catch {
+    return false;
+  }
+}
+
+function saveChoice(choice: Choice, partial = false) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...choice, at: Date.now(), v: VERSION, ...(partial ? { partial } : {}) } satisfies Stored));
   } catch {
     // Stockage bloqué (navigation privée stricte) : le bandeau reviendra à la prochaine page, sans gêner la visite
   }
@@ -113,7 +124,14 @@ export function track(event: string, params: Params = {}) {
 
 function apply(choice: Choice) {
   const before = readChoice();
+  const mapsBefore = mapsAllowed();
   saveChoice(choice);
+  // Carte Google Maps : affichée dès l'accord, page rechargée en cas de retrait pour qu'elle disparaisse
+  if (mapsBefore && !choice.maps) {
+    location.reload();
+    return;
+  }
+  if (choice.maps) showMaps();
   const withdrawn = [...(!choice.analytics ? ["_ga"] : []), ...(!choice.ads ? ["_gcl"] : [])];
   if (!loaded) {
     clearCookies(withdrawn);
@@ -138,16 +156,18 @@ function showBanner() {
   banner.setAttribute("aria-labelledby", "consent-title");
   banner.innerHTML = `
     <div class="consent__text">
-      <p id="consent-title" class="consent__title">Mesure d'audience et des annonces</p>
+      <p id="consent-title" class="consent__title">Mesure d'audience, annonces et carte</p>
       <p>
-        Avec votre accord, nous utilisons Google Analytics pour savoir quelles pages intéressent les visiteurs, et Google Ads
-        pour savoir si un appel ou une demande de devis vient de nos annonces. Pas de publicité ciblée. Vous pouvez changer
+        Avec votre accord, nous utilisons Google Analytics pour savoir quelles pages intéressent les visiteurs, Google Ads
+        pour savoir si un appel ou une demande de devis vient de nos annonces, et Google Maps pour afficher la carte du
+        laboratoire. Pas de publicité ciblée. Vous pouvez changer
         d'avis à tout moment (« Gérer les cookies », en bas de page).
         <a href="/mentions-legales.html#cookies">En savoir plus</a>
       </p>
       <form class="consent__choices" hidden>
         <label><input type="checkbox" name="analytics" ${current?.analytics ? "checked" : ""} /> Mesure d'audience (Google Analytics)</label>
         <label><input type="checkbox" name="ads" ${current?.ads ? "checked" : ""} /> Mesure des annonces (Google Ads)</label>
+        <label><input type="checkbox" name="maps" ${mapsAllowed() ? "checked" : ""} /> Carte du laboratoire (Google Maps)</label>
       </form>
     </div>
     <div class="consent__actions">
@@ -170,11 +190,11 @@ function showBanner() {
       }
       banner.remove();
       const checked = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).checked;
-      apply({ analytics: checked("analytics"), ads: checked("ads") });
+      apply({ analytics: checked("analytics"), ads: checked("ads"), maps: checked("maps") });
       return;
     }
     banner.remove();
-    apply(action === "all" ? { analytics: true, ads: true } : { analytics: false, ads: false });
+    apply(action === "all" ? { analytics: true, ads: true, maps: true } : { analytics: false, ads: false, maps: false });
   });
   document.body.append(banner);
 }
@@ -183,6 +203,21 @@ function showBanner() {
 export function initConsent() {
   const choice = readChoice();
   if (choice && (choice.analytics || choice.ads)) loadTagManager(choice);
+  if (mapsAllowed()) showMaps();
+  // « Afficher la carte » dans le pied de page : accord pour Google Maps seulement. Le reste du choix ne change pas,
+  // et sans choix encore fait, le bandeau reste à remplir (il revient aux pages suivantes)
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("[data-carte-afficher]")) return;
+    const c = readChoice();
+    if (c) {
+      apply({ ...c, maps: true });
+      return;
+    }
+    saveChoice({ analytics: false, ads: false, maps: true }, true);
+    const box = document.querySelector<HTMLInputElement>("#consent input[name='maps']");
+    if (box) box.checked = true;
+    showMaps();
+  });
   if (!choice) {
     showBanner();
   }
@@ -194,4 +229,21 @@ export function initConsent() {
     showBanner();
     document.querySelector<HTMLButtonElement>("#consent [data-consent='all']")?.focus();
   });
+}
+
+/* ---------- Carte Google Maps du pied de page ---------- */
+
+/** Remplace l'encart « Afficher la carte » par la carte Google Maps (seulement après accord, voir apply) */
+function showMaps() {
+  for (const box of document.querySelectorAll<HTMLElement>(".carte[data-carte]")) {
+    const frame = document.createElement("iframe");
+    frame.src = box.dataset.carte!;
+    frame.title = box.dataset.carteTitre ?? "Carte Google Maps";
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer-when-downgrade";
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.removeAttribute("data-carte");
+    box.classList.add("carte--ouverte");
+  }
 }
