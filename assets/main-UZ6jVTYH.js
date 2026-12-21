@@ -2,10 +2,8 @@
     <div class="consent__text">
       <p id="consent-title" class="consent__title">Mesure d'audience, annonces et carte</p>
       <p>
-        Avec votre accord, nous utilisons Google Analytics pour savoir quelles pages intéressent les visiteurs, Google Ads
-        pour savoir si un appel ou une demande de devis vient de nos annonces, et Google Maps pour afficher la carte du
-        laboratoire. Pas de publicité ciblée. Vous pouvez changer
-        d'avis à tout moment (« Gérer les cookies », en bas de page).
+        Avec votre accord, nous mesurons l'audience du site et de nos annonces (Google Analytics, Google Ads) et affichons
+        la carte du laboratoire (Google Maps). Pas de publicité ciblée. Modifiable à tout moment en bas de page.
         <a href="/mentions-legales.html#cookies">En savoir plus</a>
       </p>
       <form class="consent__choices" hidden>
