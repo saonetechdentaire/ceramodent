@@ -15,6 +15,7 @@
  * | directions_click | clic sur « Itinéraire »                       | link_location                 |            |
  * | cta_click        | clic sur « Confier un cas », « Contact »…     | cta, link_location            |            |
  * | faq_open         | ouverture d'une question fréquente            | question                      |            |
+ * | repair_help_used | 1er choix du bloc « Que s'est-il passé ? »  | aucun, le cas reste privé      |            |
  * | service_view     | arrivée sur une page fixe / amovible / implantaire | service                  |            |
  *
  * link_location : « header », « footer », « hero » ou l'id de la section (contact, questions…).

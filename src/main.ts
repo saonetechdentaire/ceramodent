@@ -9,10 +9,12 @@ import { initConsent } from "./consent.ts";
 import { initTracking } from "./tracking.ts";
 import "./form.ts";
 import { initReveal } from "./reveal.ts";
+import { initAide } from "./aide.ts";
 
 initConsent();
 initTracking();
 initReveal();
+initAide();
 
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
