@@ -8,6 +8,9 @@ RewriteCond %{SERVER_PORT} 80 [OR]
 RewriteCond %{HTTP_HOST} !^ceramodent\.fr$ [NC]
 RewriteRule ^(.*)$ https://ceramodent.fr/$1 [R=301,L]
 
+# Page prothèse cassée retirée le 22/12/2026
+RewriteRule ^reparation-prothese-dentaire\.html$ https://ceramodent.fr/ [R=301,L]
+
 # Page « introuvable » du site (et non celle d'OVH)
 ErrorDocument 404 /404.html
 
